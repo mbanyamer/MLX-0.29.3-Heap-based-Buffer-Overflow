@@ -22,13 +22,13 @@ Security Researcher
 
 ```mermaid
 flowchart TD
-    A[User opens malicious .npy file] --> B[mlx.core.load() called]
-    B --> C[Parser reads magic and version]
-    C --> D[Reads header length 118 bytes]
-    D --> E[Parses header string early null byte truncates std string]
-    E --> F[Accesses fixed offset in header position ~34]
-    F --> G[Out-of-bounds heap read 13 bytes past buffer]
-    G --> H[Crash segfault or ASan heap-buffer-overflow report]
+    A[User opens file] --> B[load called]
+    B --> C[reads magic version]
+    C --> D[reads header length]
+    D --> E[parses header string]
+    E --> F[fixed offset access]
+    F --> G[out of bounds read]
+    G --> H[crash or overflow detected]
     style H fill:#ff6666,stroke:#333,stroke-width:2px
 ```
 
